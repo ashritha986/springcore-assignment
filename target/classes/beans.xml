@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="employeeRepository" class="com.springcore.repository.EmployeeRepository" />
+
+    <bean id="employeeService" class="com.springcore.service.EmployeeService"
+          init-method="init" destroy-method="destroy">
+        <property name="employeeRepository" ref="employeeRepository" />
+    </bean>
+
+    <bean id="employee" class="com.springcore.model.Employee" scope="prototype" />
+
+</beans>
